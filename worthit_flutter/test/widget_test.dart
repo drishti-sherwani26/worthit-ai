@@ -55,7 +55,10 @@ void main() {
     // Verify sidebar navigation
     await tester.tap(find.text('Clients'));
     await tester.pumpAndSettle();
-    expect(find.text('Client accounts and contracted engagements.'), findsOneWidget);
+    expect(
+      find.text('Client accounts and contracted engagements.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();

@@ -64,8 +64,7 @@ class ScopeAgreementEndpoint extends Endpoint {
     return await ScopeAgreement.db.findFirstRow(
       session,
       where: (t) =>
-          t.projectId.equals(projectId) &
-          t.workspaceId.equals(workspaceId),
+          t.projectId.equals(projectId) & t.workspaceId.equals(workspaceId),
     );
   }
 
@@ -87,8 +86,7 @@ class ScopeAgreementEndpoint extends Endpoint {
     final agreement = await ScopeAgreement.db.findFirstRow(
       session,
       where: (t) =>
-          t.projectId.equals(projectId) &
-          t.workspaceId.equals(workspaceId),
+          t.projectId.equals(projectId) & t.workspaceId.equals(workspaceId),
     );
 
     if (agreement == null) return null;
@@ -100,17 +98,13 @@ class ScopeAgreementEndpoint extends Endpoint {
     final updated = agreement.copyWith(
       objectives: objectives ?? agreement.objectives,
       deliverables: deliverables ?? agreement.deliverables,
-      includedFeatures:
-          includedFeatures ?? agreement.includedFeatures,
-      excludedFeatures:
-          excludedFeatures ?? agreement.excludedFeatures,
-      includedRevisions:
-          includedRevisions ?? agreement.includedRevisions,
+      includedFeatures: includedFeatures ?? agreement.includedFeatures,
+      excludedFeatures: excludedFeatures ?? agreement.excludedFeatures,
+      includedRevisions: includedRevisions ?? agreement.includedRevisions,
       paymentTerms: paymentTerms ?? agreement.paymentTerms,
       budgetMinor: budgetMinor ?? agreement.budgetMinor,
       deadline: deadline ?? agreement.deadline,
-      additionalRateMinor:
-          additionalRateMinor ?? agreement.additionalRateMinor,
+      additionalRateMinor: additionalRateMinor ?? agreement.additionalRateMinor,
       notes: notes ?? agreement.notes,
       updatedAt: DateTime.now(),
     );
@@ -129,8 +123,7 @@ class ScopeAgreementEndpoint extends Endpoint {
     final agreement = await ScopeAgreement.db.findFirstRow(
       session,
       where: (t) =>
-          t.projectId.equals(projectId) &
-          t.workspaceId.equals(workspaceId),
+          t.projectId.equals(projectId) & t.workspaceId.equals(workspaceId),
     );
 
     if (agreement == null) return null;

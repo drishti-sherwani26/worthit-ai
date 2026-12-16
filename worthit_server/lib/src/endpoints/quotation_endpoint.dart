@@ -1,7 +1,6 @@
 import '../generated/protocol.dart';
 import 'package:serverpod/serverpod.dart';
 
-
 /// Quotation endpoint for managing quotations.
 class QuotationEndpoint extends Endpoint {
   /// Creates a new quotation.
@@ -126,7 +125,8 @@ class ScopeAnalysisEndpoint extends Endpoint {
     }
 
     // Build context for AI analysis
-    final analysisContext = '''
+    final analysisContext =
+        '''
 PROJECT: ${project.name}
 CONTRACT VALUE: ${project.contractValueMinor} minor units
 ESTIMATED HOURS: ${project.estimatedHours}
@@ -165,7 +165,7 @@ $clientRequest
     // TODO: Integrate with actual server-side LLM API (e.g., Gemini API)
     // Read API key from secure server environment/configuration
     // Never hardcode or expose API keys
-    
+
     // For demonstration, use deterministic keyword-based analysis
     // In production, replace with actual LLM API call
     final excluded = agreement.excludedFeatures.toLowerCase();
@@ -178,7 +178,7 @@ $clientRequest
         .split(',')
         .where((k) => k.trim().isNotEmpty)
         .map((k) => k.trim());
-    
+
     final includedKeywords = included
         .split(',')
         .where((k) => k.trim().isNotEmpty)
@@ -195,7 +195,8 @@ $clientRequest
     final String reasoning;
     if (hasExcludedMatch && !hasIncludedMatch) {
       status = 'additional';
-      reasoning = 'Request references excluded features: additional work required.';
+      reasoning =
+          'Request references excluded features: additional work required.';
     } else if (hasIncludedMatch || hasObjectiveMatch) {
       status = 'included';
       reasoning = 'Request falls within included scope or objectives.';

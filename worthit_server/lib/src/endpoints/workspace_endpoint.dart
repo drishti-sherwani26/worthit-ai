@@ -19,7 +19,7 @@ class WorkspaceEndpoint extends Endpoint {
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );
-    
+
     await Workspace.db.insertRow(session, workspace);
     return workspace;
   }
@@ -30,7 +30,10 @@ class WorkspaceEndpoint extends Endpoint {
   }
 
   /// Retrieves all workspaces owned by the user.
-  Future<List<Workspace>> listWorkspaces(Session session, int ownerUserId) async {
+  Future<List<Workspace>> listWorkspaces(
+    Session session,
+    int ownerUserId,
+  ) async {
     return await Workspace.db.find(
       session,
       where: (t) => t.ownerUserId.equals(ownerUserId),
@@ -48,14 +51,14 @@ class WorkspaceEndpoint extends Endpoint {
   ) async {
     final workspace = await Workspace.db.findById(session, workspaceId);
     if (workspace == null) return null;
-    
+
     final updated = workspace.copyWith(
       name: name,
       type: type,
       defaultCurrency: defaultCurrency,
       updatedAt: DateTime.now(),
     );
-    
+
     return await Workspace.db.updateRow(session, updated);
   }
 }

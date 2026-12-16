@@ -68,8 +68,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
       final matchesSearch = p.name.toLowerCase().contains(
         _searchQuery.toLowerCase(),
       );
-      final matchesStatus =
-          _statusFilter == 'All' || p.status == _statusFilter;
+      final matchesStatus = _statusFilter == 'All' || p.status == _statusFilter;
       return matchesSearch && matchesStatus;
     }).toList();
   }
@@ -102,21 +101,21 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : _error != null
-                    ? _ErrorState(error: _error!, onRetry: _loadProjects)
-                    : _filteredProjects.isEmpty
-                        ? WorthItEmptyState(
-                            title: 'No projects yet',
-                            description:
-                                'Create your first project to begin tracking agreements and scope changes.',
-                            actionLabel: 'Create project',
-                            onAction: () => widget.onCreateProject(),
-                          )
-                        : _ProjectTable(
-                            projects: _filteredProjects,
-                            onArchive: _archiveProject,
-                            onEdit: (_) {},
-                            onView: widget.onViewProject,
-                          ),
+                ? _ErrorState(error: _error!, onRetry: _loadProjects)
+                : _filteredProjects.isEmpty
+                ? WorthItEmptyState(
+                    title: 'No projects yet',
+                    description:
+                        'Create your first project to begin tracking agreements and scope changes.',
+                    actionLabel: 'Create project',
+                    onAction: () => widget.onCreateProject(),
+                  )
+                : _ProjectTable(
+                    projects: _filteredProjects,
+                    onArchive: _archiveProject,
+                    onEdit: (_) {},
+                    onView: widget.onViewProject,
+                  ),
           ),
         ],
       ),

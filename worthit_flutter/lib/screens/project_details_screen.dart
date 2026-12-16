@@ -63,8 +63,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               final agreement = agreementSnapshot.data;
               final isLocked = agreement?.isLocked ?? false;
 
-              final expectedProfit = project.contractValueMinor -
-                  project.estimatedCostMinor;
+              final expectedProfit =
+                  project.contractValueMinor - project.estimatedCostMinor;
               final expectedMargin = project.contractValueMinor > 0
                   ? (expectedProfit / project.contractValueMinor * 100)
                   : 0.0;
@@ -158,7 +158,9 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: WorthItColors.surface,
-                        borderRadius: BorderRadius.circular(WorthItSpacing.radiusMd),
+                        borderRadius: BorderRadius.circular(
+                          WorthItSpacing.radiusMd,
+                        ),
                         border: Border.all(color: WorthItColors.border),
                       ),
                       child: Column(
@@ -183,13 +185,14 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Included features',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelMedium,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.labelMedium,
                                       ),
                                       const SizedBox(height: 4),
                                       Text(agreement.includedFeatures),
@@ -199,13 +202,14 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                 const SizedBox(width: 16),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Excluded features',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelMedium,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.labelMedium,
                                       ),
                                       const SizedBox(height: 4),
                                       Text(agreement.excludedFeatures),
@@ -257,7 +261,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     ),
                     _FutureSection(
                       title: 'Scope changes',
-                      subtitle: 'Scope change detection and quotations will appear here.',
+                      subtitle:
+                          'Scope change detection and quotations will appear here.',
                     ),
                     _FutureSection(
                       title: 'Quotations',

@@ -62,8 +62,9 @@ class WorkspaceState extends ChangeNotifier {
   int _workspaceId = 0;
 
   WorkspaceType get workspaceType => _workspaceType;
-  String get workspaceName =>
-      _workspaceName.trim().isEmpty ? 'WorthIt Workspace' : _workspaceName.trim();
+  String get workspaceName => _workspaceName.trim().isEmpty
+      ? 'WorthIt Workspace'
+      : _workspaceName.trim();
   String get rawWorkspaceName => _workspaceName;
   bool get isSampleDataActive => _isSampleDataActive;
   int get workspaceId => _workspaceId;
@@ -72,9 +73,9 @@ class WorkspaceState extends ChangeNotifier {
       _isSampleDataActive ? _sampleProjects : _userProjects;
 
   double get contractedRevenue => projects.fold(
-        0,
-        (sum, p) => sum + p.contractValue,
-      );
+    0,
+    (sum, p) => sum + p.contractValue,
+  );
 
   double get awaitingApprovalRevenue => _isSampleDataActive ? 4250 : 0;
 
@@ -258,13 +259,19 @@ Future<void> showNewProjectDialog(
           void submit() {
             final client = clientController.text.trim();
             final project = projectController.text.trim();
-            final rawValue =
-                valueController.text.trim().replaceAll(',', '').replaceAll('\$', '');
+            final rawValue = valueController.text
+                .trim()
+                .replaceAll(',', '')
+                .replaceAll('\$', '');
             final value = double.tryParse(rawValue);
 
-            if (client.isEmpty || project.isEmpty || value == null || value <= 0) {
+            if (client.isEmpty ||
+                project.isEmpty ||
+                value == null ||
+                value <= 0) {
               setState(() {
-                errorText = 'Please enter a client, project name, and valid contract value.';
+                errorText =
+                    'Please enter a client, project name, and valid contract value.';
               });
               return;
             }
@@ -318,8 +325,8 @@ Future<void> showNewProjectDialog(
                     Text(
                       errorText!,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: WorthItColors.error,
-                          ),
+                        color: WorthItColors.error,
+                      ),
                     ),
                   ],
                 ],

@@ -28,7 +28,7 @@ class ClientEndpoint extends Endpoint {
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );
-    
+
     await ClientRecord.db.insertRow(session, client);
     return client;
   }
@@ -76,7 +76,7 @@ class ClientEndpoint extends Endpoint {
   }) async {
     final client = await ClientRecord.db.findById(session, clientId);
     if (client == null || client.workspaceId != workspaceId) return null;
-    
+
     final updated = client.copyWith(
       name: name,
       contactPerson: contactPerson,
@@ -88,7 +88,7 @@ class ClientEndpoint extends Endpoint {
       status: status,
       updatedAt: DateTime.now(),
     );
-    
+
     return await ClientRecord.db.updateRow(session, updated);
   }
 
@@ -100,12 +100,12 @@ class ClientEndpoint extends Endpoint {
   ) async {
     final client = await ClientRecord.db.findById(session, clientId);
     if (client == null || client.workspaceId != workspaceId) return null;
-    
+
     final updated = client.copyWith(
       status: 'Archived',
       updatedAt: DateTime.now(),
     );
-    
+
     return await ClientRecord.db.updateRow(session, updated);
   }
 
@@ -117,12 +117,12 @@ class ClientEndpoint extends Endpoint {
   ) async {
     final client = await ClientRecord.db.findById(session, clientId);
     if (client == null || client.workspaceId != workspaceId) return null;
-    
+
     final updated = client.copyWith(
       status: 'Active',
       updatedAt: DateTime.now(),
     );
-    
+
     return await ClientRecord.db.updateRow(session, updated);
   }
 }

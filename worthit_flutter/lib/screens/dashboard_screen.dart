@@ -260,8 +260,10 @@ class _SidebarContent extends StatelessWidget {
               const SizedBox(height: 14),
               Container(
                 width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: WorthItColors.background,
                   borderRadius: BorderRadius.circular(WorthItSpacing.radiusMd),
@@ -425,9 +427,7 @@ class _SidebarNavItemState extends State<_SidebarNavItem> {
         : (_hovered ? WorthItColors.background : Colors.transparent);
     final fg = widget.selected
         ? WorthItColors.primary
-        : (_hovered
-            ? WorthItColors.textPrimary
-            : WorthItColors.textSecondary);
+        : (_hovered ? WorthItColors.textPrimary : WorthItColors.textSecondary);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -450,11 +450,12 @@ class _SidebarNavItemState extends State<_SidebarNavItem> {
                 child: Text(
                   widget.label,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 13.5,
-                        color: fg,
-                        fontWeight:
-                            widget.selected ? FontWeight.w600 : FontWeight.w500,
-                      ),
+                    fontSize: 13.5,
+                    color: fg,
+                    fontWeight: widget.selected
+                        ? FontWeight.w600
+                        : FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -537,8 +538,8 @@ class _OverviewView extends StatelessWidget {
                       : 'Preview sample data',
                   variant: WorthItButtonVariant.secondary,
                   compact: true,
-                  onPressed: () => workspace
-                      .toggleSampleData(!workspace.isSampleDataActive),
+                  onPressed: () =>
+                      workspace.toggleSampleData(!workspace.isSampleDataActive),
                 ),
                 WorthItButton(
                   label: 'New project',
@@ -817,8 +818,9 @@ class _ProjectsTable extends StatelessWidget {
             color: p.pendingScopeChanges > 0
                 ? WorthItColors.warning
                 : WorthItColors.textSecondary,
-            fontWeight:
-                p.pendingScopeChanges > 0 ? FontWeight.w500 : FontWeight.w400,
+            fontWeight: p.pendingScopeChanges > 0
+                ? FontWeight.w500
+                : FontWeight.w400,
           ),
         ),
       ],
@@ -1001,9 +1003,17 @@ class _RecentActivitySection extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(entries[i].description, style: textTheme.bodySmall?.copyWith(color: WorthItColors.textPrimary)),
+                        Text(
+                          entries[i].description,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: WorthItColors.textPrimary,
+                          ),
+                        ),
                         const SizedBox(height: 3),
-                        Text(entries[i].timestamp, style: textTheme.labelMedium),
+                        Text(
+                          entries[i].timestamp,
+                          style: textTheme.labelMedium,
+                        ),
                       ],
                     ),
                   ),
@@ -1056,7 +1066,9 @@ class _ClientsView extends StatelessWidget {
             onAction: () => showNewProjectDialog(context, workspace),
           )
         else
-          WorthItTable<MapEntry<String, ({int count, double total, int pending})>>(
+          WorthItTable<
+            MapEntry<String, ({int count, double total, int pending})>
+          >(
             columns: const [
               WorthItTableColumn(label: 'Client', flex: 3),
               WorthItTableColumn(label: 'Active projects', flex: 2),
@@ -1071,10 +1083,15 @@ class _ClientsView extends StatelessWidget {
             cellBuilder: (entry) => [
               Text(
                 entry.key,
-                style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+                style: textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               Text('${entry.value.count}', style: textTheme.bodyMedium),
-              Text(_formatCurrency(entry.value.total), style: textTheme.bodyMedium),
+              Text(
+                _formatCurrency(entry.value.total),
+                style: textTheme.bodyMedium,
+              ),
               Text(
                 entry.value.pending == 0
                     ? 'None'
@@ -1112,7 +1129,8 @@ class _ProjectsView extends StatelessWidget {
       children: [
         _SectionHeader(
           title: 'Projects',
-          subtitle: 'Manage active engagements, contract values and scope status.',
+          subtitle:
+              'Manage active engagements, contract values and scope status.',
           isSample: workspace.isSampleDataActive,
           actionLabel: 'New project',
           onAction: () => showNewProjectDialog(context, workspace),
@@ -1333,7 +1351,8 @@ class _SettingsViewState extends State<_SettingsView> {
       children: [
         const _SectionHeader(
           title: 'Settings',
-          subtitle: 'Configure your workspace identity and preview preferences.',
+          subtitle:
+              'Configure your workspace identity and preview preferences.',
         ),
         const SizedBox(height: 20),
         ConstrainedBox(

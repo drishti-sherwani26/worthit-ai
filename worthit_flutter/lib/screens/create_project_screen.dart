@@ -93,7 +93,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       final contractValue = int.tryParse(_contractValueController.text) ?? 0;
       final estimatedCost = int.tryParse(_estimatedCostController.text) ?? 0;
       final hourlyRate = int.tryParse(_hourlyRateController.text) ?? 0;
-      final estimatedHours = double.tryParse(_estimatedHoursController.text) ?? 0;
+      final estimatedHours =
+          double.tryParse(_estimatedHoursController.text) ?? 0;
 
       final project = await _projectService.createProject(
         workspaceId: widget.workspaceId,
@@ -158,15 +159,30 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
             // Progress indicator
             Row(
               children: [
-                _StepIndicator(label: 'Details', active: _step == 0, completed: _step > 0, currentStep: _step),
+                _StepIndicator(
+                  label: 'Details',
+                  active: _step == 0,
+                  completed: _step > 0,
+                  currentStep: _step,
+                ),
                 const SizedBox(width: 8),
                 Container(width: 30, height: 2, color: WorthItColors.border),
                 const SizedBox(width: 8),
-                _StepIndicator(label: 'Budget', active: _step == 1, completed: _step > 1, currentStep: _step),
+                _StepIndicator(
+                  label: 'Budget',
+                  active: _step == 1,
+                  completed: _step > 1,
+                  currentStep: _step,
+                ),
                 const SizedBox(width: 8),
                 Container(width: 30, height: 2, color: WorthItColors.border),
                 const SizedBox(width: 8),
-                _StepIndicator(label: 'Scope', active: _step == 2, completed: _step > 2, currentStep: _step),
+                _StepIndicator(
+                  label: 'Scope',
+                  active: _step == 2,
+                  completed: _step > 2,
+                  currentStep: _step,
+                ),
               ],
             ),
             const SizedBox(height: 32),
@@ -320,7 +336,9 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
         const SizedBox(height: 16),
         WorthItTextField(
           label: 'Included revisions',
-          controller: TextEditingController(text: _includedRevisions.toString()),
+          controller: TextEditingController(
+            text: _includedRevisions.toString(),
+          ),
           keyboardType: TextInputType.number,
           onChanged: (v) => _includedRevisions = int.tryParse(v) ?? 2,
         ),
@@ -376,19 +394,25 @@ class _StepIndicator extends StatelessWidget {
           decoration: BoxDecoration(
             color: completed
                 ? WorthItColors.primary
-                : (active ? WorthItColors.primary : WorthItColors.surfaceSubtle),
+                : (active
+                      ? WorthItColors.primary
+                      : WorthItColors.surfaceSubtle),
             shape: BoxShape.circle,
             border: Border.all(
-              color: active
-                  ? WorthItColors.primary
-                  : WorthItColors.border,
+              color: active ? WorthItColors.primary : WorthItColors.border,
             ),
           ),
           child: Center(
             child: Text(
-              completed ? '✓' : active ? currentStep.toString() : '',
+              completed
+                  ? '✓'
+                  : active
+                  ? currentStep.toString()
+                  : '',
               style: TextStyle(
-                color: completed || active ? Colors.white : WorthItColors.textMuted,
+                color: completed || active
+                    ? Colors.white
+                    : WorthItColors.textMuted,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),

@@ -72,16 +72,20 @@ class _WorthItButtonState extends State<WorthItButton> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (widget.icon != null) ...[
-          Icon(widget.icon, size: widget.compact ? 15 : 16, color: foregroundColor),
+          Icon(
+            widget.icon,
+            size: widget.compact ? 15 : 16,
+            color: foregroundColor,
+          ),
           const SizedBox(width: 8),
         ],
         Text(
           widget.label,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: widget.compact ? 13 : 14,
-                fontWeight: FontWeight.w500,
-                color: foregroundColor,
-              ),
+            fontSize: widget.compact ? 13 : 14,
+            fontWeight: FontWeight.w500,
+            color: foregroundColor,
+          ),
         ),
       ],
     );

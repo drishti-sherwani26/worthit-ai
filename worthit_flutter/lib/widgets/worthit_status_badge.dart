@@ -64,9 +64,9 @@ class WorthItStatusBadge extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: fg,
-                    fontWeight: FontWeight.w500,
-                  ),
+                color: fg,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],

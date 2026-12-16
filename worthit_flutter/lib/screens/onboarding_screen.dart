@@ -100,7 +100,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     padding: EdgeInsets.all(isCompact ? 22 : 32),
                     decoration: BoxDecoration(
                       color: WorthItColors.surface,
-                      borderRadius: BorderRadius.circular(WorthItSpacing.radiusLg),
+                      borderRadius: BorderRadius.circular(
+                        WorthItSpacing.radiusLg,
+                      ),
                       border: Border.all(color: WorthItColors.border),
                     ),
                     child: Column(

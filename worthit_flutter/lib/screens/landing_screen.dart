@@ -187,11 +187,23 @@ class _TopNavBar extends StatelessWidget {
                       }
                     },
                     itemBuilder: (context) => [
-                      const PopupMenuItem(value: 'product', child: Text('Product')),
-                      const PopupMenuItem(value: 'how', child: Text('How it works')),
-                      const PopupMenuItem(value: 'agencies', child: Text('For agencies')),
+                      const PopupMenuItem(
+                        value: 'product',
+                        child: Text('Product'),
+                      ),
+                      const PopupMenuItem(
+                        value: 'how',
+                        child: Text('How it works'),
+                      ),
+                      const PopupMenuItem(
+                        value: 'agencies',
+                        child: Text('For agencies'),
+                      ),
                       if (isCompact)
-                        const PopupMenuItem(value: 'signin', child: Text('Sign in')),
+                        const PopupMenuItem(
+                          value: 'signin',
+                          child: Text('Sign in'),
+                        ),
                     ],
                   ),
                 ],
@@ -228,11 +240,11 @@ class _NavTextLinkState extends State<_NavTextLink> {
         child: Text(
           widget.label,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: _hovered
-                    ? WorthItColors.textPrimary
-                    : WorthItColors.textSecondary,
-                fontWeight: FontWeight.w500,
-              ),
+            color: _hovered
+                ? WorthItColors.textPrimary
+                : WorthItColors.textSecondary,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ),
     );
@@ -347,13 +359,18 @@ class _ProductPreviewSection extends StatelessWidget {
                 // Subtle browser-like workspace bar
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
                   decoration: const BoxDecoration(
                     color: WorthItColors.background,
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(WorthItSpacing.radiusLg),
                     ),
-                    border: Border(bottom: BorderSide(color: WorthItColors.border)),
+                    border: Border(
+                      bottom: BorderSide(color: WorthItColors.border),
+                    ),
                   ),
                   child: Wrap(
                     alignment: WrapAlignment.spaceBetween,
@@ -453,11 +470,9 @@ class _PreviewNavItem extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: active
-                  ? WorthItColors.primary
-                  : WorthItColors.textSecondary,
-              fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-            ),
+          color: active ? WorthItColors.primary : WorthItColors.textSecondary,
+          fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+        ),
       ),
     );
   }
@@ -611,7 +626,9 @@ class _PreviewTableRow extends StatelessWidget {
             flex: 1,
             child: Text(
               value,
-              style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+              style: textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
           WorthItStatusBadge(label: status, tone: tone),
@@ -705,7 +722,9 @@ class _HowItWorksSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           border: i < _steps.length - 1
                               ? const Border(
-                                  bottom: BorderSide(color: WorthItColors.border),
+                                  bottom: BorderSide(
+                                    color: WorthItColors.border,
+                                  ),
                                 )
                               : null,
                         ),

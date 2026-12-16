@@ -110,7 +110,8 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
         clientId: project.clientId,
         workspaceId: widget.workspaceId,
         analysis: analysis,
-        title: 'Additional work - ${DateTime.now().toString().substring(0, 10)}',
+        title:
+            'Additional work - ${DateTime.now().toString().substring(0, 10)}',
         additionalWorkValueMinor: additionalRate,
         currency: project.currency,
       );
@@ -181,7 +182,8 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
                   label: 'Client request',
                   controller: _requestController,
                   maxLines: 4,
-                  hintText: 'e.g. Can you add multi-warehouse inventory export?',
+                  hintText:
+                      'e.g. Can you add multi-warehouse inventory export?',
                 ),
                 const SizedBox(height: 12),
                 if (_error != null) ...[
@@ -227,7 +229,9 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: WorthItColors.surface,
-                      borderRadius: BorderRadius.circular(WorthItSpacing.radiusMd),
+                      borderRadius: BorderRadius.circular(
+                        WorthItSpacing.radiusMd,
+                      ),
                       border: Border.all(color: WorthItColors.border),
                     ),
                     child: Column(
@@ -283,7 +287,10 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
                     const SizedBox(height: 12),
                     Text(
                       _quotationError!,
-                      style: TextStyle(color: WorthItColors.error, fontSize: 13),
+                      style: TextStyle(
+                        color: WorthItColors.error,
+                        fontSize: 13,
+                      ),
                     ),
                   ],
                   if (_quotationSuccess != null) ...[

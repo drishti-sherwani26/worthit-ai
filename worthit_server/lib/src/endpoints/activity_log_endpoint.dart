@@ -18,7 +18,7 @@ class ActivityLogEndpoint extends Endpoint {
       entityReference: entityReference,
       createdAt: DateTime.now(),
     );
-    
+
     await ActivityLog.db.insertRow(session, activity);
     return activity;
   }

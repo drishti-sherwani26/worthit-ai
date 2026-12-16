@@ -147,7 +147,10 @@ abstract final class WorthItTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: WorthItColors.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
         hintStyle: GoogleFonts.inter(
           fontSize: 14,
           color: WorthItColors.textMuted,
@@ -162,7 +165,10 @@ abstract final class WorthItTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(WorthItSpacing.radiusMd),
-          borderSide: const BorderSide(color: WorthItColors.primary, width: 1.5),
+          borderSide: const BorderSide(
+            color: WorthItColors.primary,
+            width: 1.5,
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(WorthItSpacing.radiusMd),

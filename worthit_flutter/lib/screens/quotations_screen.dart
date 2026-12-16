@@ -43,7 +43,9 @@ class _QuotationsScreenState extends State<QuotationsScreen> {
       _error = null;
     });
     try {
-      final quotations = await _quotationService.listQuotations(widget.workspaceId);
+      final quotations = await _quotationService.listQuotations(
+        widget.workspaceId,
+      );
       if (!mounted) return;
       setState(() {
         _quotations = quotations;
@@ -130,8 +132,10 @@ class _QuotationsScreenState extends State<QuotationsScreen> {
                         final q = _quotations[index];
                         return _QuotationRow(
                           quotation: q,
-                          onApprove: () => _updateQuotationStatus(q.id!, 'Approved'),
-                          onReject: () => _updateQuotationStatus(q.id!, 'Rejected'),
+                          onApprove: () =>
+                              _updateQuotationStatus(q.id!, 'Approved'),
+                          onReject: () =>
+                              _updateQuotationStatus(q.id!, 'Rejected'),
                         );
                       },
                     ),
@@ -229,7 +233,9 @@ class _QuotationRow extends StatelessWidget {
             children: [
               Text(
                 'Client request analysis: ${quotation.aiAnalysisResult ?? 'N/A'}',
-                style: textTheme.bodySmall?.copyWith(color: WorthItColors.textMuted),
+                style: textTheme.bodySmall?.copyWith(
+                  color: WorthItColors.textMuted,
+                ),
               ),
               const Spacer(),
               if (canAct) ...[
@@ -249,7 +255,9 @@ class _QuotationRow extends StatelessWidget {
               ] else ...[
                 Text(
                   'Status: $status',
-                  style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ],

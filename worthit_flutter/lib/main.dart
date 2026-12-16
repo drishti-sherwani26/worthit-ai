@@ -134,7 +134,8 @@ class _WorthItAppState extends State<WorthItApp> {
           switch (_route) {
             case _AppRoute.landing:
               return LandingScreen(
-                onGetStarted: () => setState(() => _route = _AppRoute.onboarding),
+                onGetStarted: () =>
+                    setState(() => _route = _AppRoute.onboarding),
                 onSignIn: () => _showSignInDialog(context),
               );
             case _AppRoute.onboarding:

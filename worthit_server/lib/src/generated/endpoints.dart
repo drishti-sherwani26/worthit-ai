@@ -1257,6 +1257,11 @@ class Endpoints extends _is.EndpointDispatch {
         'createScopeAgreement': _is.MethodConnector(
           name: 'createScopeAgreement',
           params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
             'projectId': _is.ParameterDescription(
               name: 'projectId',
               type: _is.getType<int>(),
@@ -1322,6 +1327,7 @@ class Endpoints extends _is.EndpointDispatch {
                           as _i3vljknh.ScopeAgreementEndpoint)
                       .createScopeAgreement(
                         session,
+                        params['workspaceId'],
                         params['projectId'],
                         params['objectives'],
                         params['deliverables'],
@@ -1343,6 +1349,11 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<int>(),
               nullable: false,
             ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
           },
           call:
               (
@@ -1354,6 +1365,7 @@ class Endpoints extends _is.EndpointDispatch {
                       .getScopeAgreement(
                         session,
                         params['projectId'],
+                        params['workspaceId'],
                       ),
         ),
         'updateScopeAgreement': _is.MethodConnector(
@@ -1361,6 +1373,11 @@ class Endpoints extends _is.EndpointDispatch {
           params: {
             'projectId': _is.ParameterDescription(
               name: 'projectId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
               type: _is.getType<int>(),
               nullable: false,
             ),
@@ -1425,16 +1442,17 @@ class Endpoints extends _is.EndpointDispatch {
                       .updateScopeAgreement(
                         session,
                         params['projectId'],
-                        params['objectives'],
-                        params['deliverables'],
-                        params['includedFeatures'],
-                        params['excludedFeatures'],
-                        params['includedRevisions'],
-                        params['paymentTerms'],
-                        params['budgetMinor'],
-                        params['deadline'],
-                        params['additionalRateMinor'],
-                        params['notes'],
+                        params['workspaceId'],
+                        objectives: params['objectives'],
+                        deliverables: params['deliverables'],
+                        includedFeatures: params['includedFeatures'],
+                        excludedFeatures: params['excludedFeatures'],
+                        includedRevisions: params['includedRevisions'],
+                        paymentTerms: params['paymentTerms'],
+                        budgetMinor: params['budgetMinor'],
+                        deadline: params['deadline'],
+                        additionalRateMinor: params['additionalRateMinor'],
+                        notes: params['notes'],
                       ),
         ),
         'lockScopeAgreement': _is.MethodConnector(
@@ -1442,6 +1460,11 @@ class Endpoints extends _is.EndpointDispatch {
           params: {
             'projectId': _is.ParameterDescription(
               name: 'projectId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
               type: _is.getType<int>(),
               nullable: false,
             ),
@@ -1456,6 +1479,7 @@ class Endpoints extends _is.EndpointDispatch {
                       .lockScopeAgreement(
                         session,
                         params['projectId'],
+                        params['workspaceId'],
                       ),
         ),
       },

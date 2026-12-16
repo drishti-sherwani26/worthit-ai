@@ -1595,6 +1595,7 @@ class _ScopeAgreementEndpoint {
 
   _ida.Future<_i93kxfww.ScopeAgreement> createScopeAgreement(
     _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
     int projectId,
     String objectives,
     String deliverables,
@@ -1619,6 +1620,7 @@ class _ScopeAgreementEndpoint {
           endpointPath: 'scopeAgreement',
           methodName: 'createScopeAgreement',
           parameters: _ist.testObjectToJson({
+            'workspaceId': workspaceId,
             'projectId': projectId,
             'objectives': objectives,
             'deliverables': deliverables,
@@ -1649,6 +1651,7 @@ class _ScopeAgreementEndpoint {
   _ida.Future<_i93kxfww.ScopeAgreement?> getScopeAgreement(
     _ist.TestSessionBuilder sessionBuilder,
     int projectId,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1661,7 +1664,10 @@ class _ScopeAgreementEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'scopeAgreement',
           methodName: 'getScopeAgreement',
-          parameters: _ist.testObjectToJson({'projectId': projectId}),
+          parameters: _ist.testObjectToJson({
+            'projectId': projectId,
+            'workspaceId': workspaceId,
+          }),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -1680,6 +1686,7 @@ class _ScopeAgreementEndpoint {
   _ida.Future<_i93kxfww.ScopeAgreement?> updateScopeAgreement(
     _ist.TestSessionBuilder sessionBuilder,
     int projectId,
+    int workspaceId, {
     String? objectives,
     String? deliverables,
     String? includedFeatures,
@@ -1690,7 +1697,7 @@ class _ScopeAgreementEndpoint {
     DateTime? deadline,
     int? additionalRateMinor,
     String? notes,
-  ) async {
+  }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
@@ -1704,6 +1711,7 @@ class _ScopeAgreementEndpoint {
           methodName: 'updateScopeAgreement',
           parameters: _ist.testObjectToJson({
             'projectId': projectId,
+            'workspaceId': workspaceId,
             'objectives': objectives,
             'deliverables': deliverables,
             'includedFeatures': includedFeatures,
@@ -1733,6 +1741,7 @@ class _ScopeAgreementEndpoint {
   _ida.Future<_i93kxfww.ScopeAgreement?> lockScopeAgreement(
     _ist.TestSessionBuilder sessionBuilder,
     int projectId,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1745,7 +1754,10 @@ class _ScopeAgreementEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'scopeAgreement',
           methodName: 'lockScopeAgreement',
-          parameters: _ist.testObjectToJson({'projectId': projectId}),
+          parameters: _ist.testObjectToJson({
+            'projectId': projectId,
+            'workspaceId': workspaceId,
+          }),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =

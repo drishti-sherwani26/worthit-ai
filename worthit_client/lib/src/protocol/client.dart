@@ -759,7 +759,6 @@ class EndpointScopeAnalysis extends _isc.EndpointRef {
   );
 }
 
-/// ScopeAgreement endpoint for managing project scope agreements.
 /// {@category Endpoint}
 class EndpointScopeAgreement extends _isc.EndpointRef {
   EndpointScopeAgreement(_isc.EndpointCaller caller) : super(caller);
@@ -767,8 +766,8 @@ class EndpointScopeAgreement extends _isc.EndpointRef {
   @override
   String get name => 'scopeAgreement';
 
-  /// Creates a new scope agreement for a project.
   _ida.Future<_i2k2purc.ScopeAgreement> createScopeAgreement(
+    int workspaceId,
     int projectId,
     String objectives,
     String deliverables,
@@ -784,6 +783,7 @@ class EndpointScopeAgreement extends _isc.EndpointRef {
     'scopeAgreement',
     'createScopeAgreement',
     {
+      'workspaceId': workspaceId,
       'projectId': projectId,
       'objectives': objectives,
       'deliverables': deliverables,
@@ -798,17 +798,21 @@ class EndpointScopeAgreement extends _isc.EndpointRef {
     },
   );
 
-  /// Retrieves a scope agreement for a project.
-  _ida.Future<_i2k2purc.ScopeAgreement?> getScopeAgreement(int projectId) =>
-      caller.callServerEndpoint<_i2k2purc.ScopeAgreement?>(
-        'scopeAgreement',
-        'getScopeAgreement',
-        {'projectId': projectId},
-      );
+  _ida.Future<_i2k2purc.ScopeAgreement?> getScopeAgreement(
+    int projectId,
+    int workspaceId,
+  ) => caller.callServerEndpoint<_i2k2purc.ScopeAgreement?>(
+    'scopeAgreement',
+    'getScopeAgreement',
+    {
+      'projectId': projectId,
+      'workspaceId': workspaceId,
+    },
+  );
 
-  /// Updates a scope agreement.
   _ida.Future<_i2k2purc.ScopeAgreement?> updateScopeAgreement(
     int projectId,
+    int workspaceId, {
     String? objectives,
     String? deliverables,
     String? includedFeatures,
@@ -819,11 +823,12 @@ class EndpointScopeAgreement extends _isc.EndpointRef {
     DateTime? deadline,
     int? additionalRateMinor,
     String? notes,
-  ) => caller.callServerEndpoint<_i2k2purc.ScopeAgreement?>(
+  }) => caller.callServerEndpoint<_i2k2purc.ScopeAgreement?>(
     'scopeAgreement',
     'updateScopeAgreement',
     {
       'projectId': projectId,
+      'workspaceId': workspaceId,
       'objectives': objectives,
       'deliverables': deliverables,
       'includedFeatures': includedFeatures,
@@ -837,13 +842,17 @@ class EndpointScopeAgreement extends _isc.EndpointRef {
     },
   );
 
-  /// Locks the scope agreement (baseline confirmation).
-  _ida.Future<_i2k2purc.ScopeAgreement?> lockScopeAgreement(int projectId) =>
-      caller.callServerEndpoint<_i2k2purc.ScopeAgreement?>(
-        'scopeAgreement',
-        'lockScopeAgreement',
-        {'projectId': projectId},
-      );
+  _ida.Future<_i2k2purc.ScopeAgreement?> lockScopeAgreement(
+    int projectId,
+    int workspaceId,
+  ) => caller.callServerEndpoint<_i2k2purc.ScopeAgreement?>(
+    'scopeAgreement',
+    'lockScopeAgreement',
+    {
+      'projectId': projectId,
+      'workspaceId': workspaceId,
+    },
+  );
 }
 
 /// Workspace endpoint for managing workspaces.

@@ -16,6 +16,7 @@ abstract class ScopeAgreement
     implements _isc.SerializableModel, _isc.ProtocolSerialization {
   ScopeAgreement._({
     this.id,
+    required this.workspaceId,
     required this.projectId,
     required this.objectives,
     required this.deliverables,
@@ -34,6 +35,7 @@ abstract class ScopeAgreement
 
   factory ScopeAgreement({
     int? id,
+    required int workspaceId,
     required int projectId,
     required String objectives,
     required String deliverables,
@@ -53,6 +55,7 @@ abstract class ScopeAgreement
   factory ScopeAgreement.fromJson(Map<String, dynamic> jsonSerialization) {
     return ScopeAgreement(
       id: jsonSerialization['id'] as int?,
+      workspaceId: jsonSerialization['workspaceId'] as int,
       projectId: jsonSerialization['projectId'] as int,
       objectives: jsonSerialization['objectives'] as String,
       deliverables: jsonSerialization['deliverables'] as String,
@@ -80,6 +83,8 @@ abstract class ScopeAgreement
   /// database or if it has been fetched from the database. Otherwise,
   /// the id will be null.
   int? id;
+
+  int workspaceId;
 
   int projectId;
 
@@ -114,6 +119,7 @@ abstract class ScopeAgreement
   @_isc.useResult
   ScopeAgreement copyWith({
     int? id,
+    int? workspaceId,
     int? projectId,
     String? objectives,
     String? deliverables,
@@ -134,6 +140,7 @@ abstract class ScopeAgreement
     return {
       '__className__': 'ScopeAgreement',
       if (id != null) 'id': id,
+      'workspaceId': workspaceId,
       'projectId': projectId,
       'objectives': objectives,
       'deliverables': deliverables,
@@ -156,6 +163,7 @@ abstract class ScopeAgreement
     return {
       '__className__': 'ScopeAgreement',
       if (id != null) 'id': id,
+      'workspaceId': workspaceId,
       'projectId': projectId,
       'objectives': objectives,
       'deliverables': deliverables,
@@ -184,6 +192,7 @@ class _Undefined {}
 class _ScopeAgreementImpl extends ScopeAgreement {
   _ScopeAgreementImpl({
     int? id,
+    required int workspaceId,
     required int projectId,
     required String objectives,
     required String deliverables,
@@ -200,6 +209,7 @@ class _ScopeAgreementImpl extends ScopeAgreement {
     required DateTime updatedAt,
   }) : super._(
          id: id,
+         workspaceId: workspaceId,
          projectId: projectId,
          objectives: objectives,
          deliverables: deliverables,
@@ -222,6 +232,7 @@ class _ScopeAgreementImpl extends ScopeAgreement {
   @override
   ScopeAgreement copyWith({
     Object? id = _Undefined,
+    int? workspaceId,
     int? projectId,
     String? objectives,
     String? deliverables,
@@ -239,6 +250,7 @@ class _ScopeAgreementImpl extends ScopeAgreement {
   }) {
     return ScopeAgreement(
       id: id is int? ? id : this.id,
+      workspaceId: workspaceId ?? this.workspaceId,
       projectId: projectId ?? this.projectId,
       objectives: objectives ?? this.objectives,
       deliverables: deliverables ?? this.deliverables,

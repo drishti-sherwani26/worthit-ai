@@ -17,3 +17,10 @@ pubspec_overrides.yaml
 
 # Serverpod Cloud CLI
 .scloud/
+
+# Secrets and environment (never commit)
+.env
+*.env
+secrets.*
+.secrets/
+.serverpod/

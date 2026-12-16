@@ -104,13 +104,16 @@ class _WorthItAppState extends State<WorthItApp> {
             ),
             WorthItButton(
               label: 'Open workspace',
-              onPressed: () {
+              onPressed: () async {
                 final entered = nameController.text.trim();
-                _workspace.configureWorkspace(
+                await _workspace.configureWorkspace(
                   type: _workspace.workspaceType,
                   name: entered.isEmpty ? 'WorthIt Workspace' : entered,
                 );
-                Navigator.of(dialogContext).pop();
+                if (dialogContext.mounted) {
+                  Navigator.of(dialogContext).pop();
+                }
+                if (!mounted) return;
                 setState(() => _route = _AppRoute.dashboard);
               },
             ),
@@ -139,8 +142,9 @@ class _WorthItAppState extends State<WorthItApp> {
                 initialType: _workspace.workspaceType,
                 initialName: _workspace.rawWorkspaceName,
                 onBack: () => setState(() => _route = _AppRoute.landing),
-                onComplete: (type, name) {
-                  _workspace.configureWorkspace(type: type, name: name);
+                onComplete: (type, name) async {
+                  await _workspace.configureWorkspace(type: type, name: name);
+                  if (!mounted) return;
                   setState(() => _route = _AppRoute.dashboard);
                 },
               );

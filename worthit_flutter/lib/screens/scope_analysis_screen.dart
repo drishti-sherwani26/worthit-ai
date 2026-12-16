@@ -1,6 +1,5 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:worthit_client/worthit_client.dart';
 import '../services/project_quotation_service.dart';
 import '../state/workspace_state.dart';
 import '../theme/worthit_theme.dart';
@@ -34,22 +33,8 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
   bool _loading = false;
   String? _error;
   Map<String, dynamic>? _analysisResult;
-  String? _selectedAction;
   String? _quotationError;
   String? _quotationSuccess;
-
-  final List<_ActionOption> _actionOptions = const [
-    _ActionOption(
-      value: 'approve',
-      label: 'Approve quotation',
-      description: 'Create quotation for additional work.',
-    ),
-    _ActionOption(
-      value: 'reject',
-      label: 'Reject quotation',
-      description: 'Request clarification or decline additional work.',
-    ),
-  ];
 
   @override
   void dispose() {
@@ -97,6 +82,7 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
 
     // Find the project to get clientId and currency
     final project = await _projectService.getProject(widget.projectId);
+    if (!mounted) return;
     if (project == null) {
       setState(() => _quotationError = 'Project not found.');
       return;
@@ -135,7 +121,6 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
       } else {
         setState(() {
           _quotationSuccess = 'Quotation created successfully.';
-          _selectedAction = null;
         });
       }
     } catch (e) {
@@ -327,16 +312,4 @@ class _ScopeAnalysisScreenState extends State<ScopeAnalysisScreen> {
       ),
     );
   }
-}
-
-class _ActionOption {
-  const _ActionOption({
-    required this.value,
-    required this.label,
-    required this.description,
-  });
-
-  final String value;
-  final String label;
-  final String description;
 }

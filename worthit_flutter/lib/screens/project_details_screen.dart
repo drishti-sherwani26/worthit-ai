@@ -55,7 +55,10 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           }
 
           return FutureBuilder<ScopeAgreement?>(
-            future: ScopeAgreementService().getScopeAgreement(widget.projectId),
+            future: ScopeAgreementService().getScopeAgreement(
+              workspaceId: widget.workspaceId,
+              projectId: widget.projectId,
+            ),
             builder: (context, agreementSnapshot) {
               final agreement = agreementSnapshot.data;
               final isLocked = agreement?.isLocked ?? false;
@@ -231,7 +234,11 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                 label: 'Confirm baseline',
                                 onPressed: () async {
                                   await ScopeAgreementService()
-                                      .lockScopeAgreement(project.id!);
+                                      .lockScopeAgreement(
+                                        workspaceId: widget.workspaceId,
+                                        projectId: project.id!,
+                                      );
+                                  if (!mounted) return;
                                   setState(() {});
                                 },
                               ),

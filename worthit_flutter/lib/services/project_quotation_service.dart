@@ -81,6 +81,7 @@ class ProjectService {
 class ScopeAgreementService {
   /// Creates a scope agreement for a project.
   Future<ScopeAgreement> createScopeAgreement({
+    required int workspaceId,
     required int projectId,
     required String objectives,
     required String deliverables,
@@ -94,6 +95,7 @@ class ScopeAgreementService {
     String? notes,
   }) async {
     return await client.scopeAgreement.createScopeAgreement(
+      workspaceId,
       projectId,
       objectives,
       deliverables,
@@ -109,12 +111,19 @@ class ScopeAgreementService {
   }
 
   /// Gets the scope agreement for a project.
-  Future<ScopeAgreement?> getScopeAgreement(int projectId) async {
-    return await client.scopeAgreement.getScopeAgreement(projectId);
+  Future<ScopeAgreement?> getScopeAgreement({
+    required int workspaceId,
+    required int projectId,
+  }) async {
+    return await client.scopeAgreement.getScopeAgreement(
+      projectId,
+      workspaceId,
+    );
   }
 
   /// Updates scope agreement.
   Future<ScopeAgreement?> updateScopeAgreement({
+    required int workspaceId,
     required int projectId,
     String? objectives,
     String? deliverables,
@@ -129,22 +138,29 @@ class ScopeAgreementService {
   }) async {
     return await client.scopeAgreement.updateScopeAgreement(
       projectId,
-      objectives,
-      deliverables,
-      includedFeatures,
-      excludedFeatures,
-      includedRevisions,
-      paymentTerms,
-      budgetMinor,
-      deadline,
-      additionalRateMinor,
-      notes,
+      workspaceId,
+      objectives: objectives,
+      deliverables: deliverables,
+      includedFeatures: includedFeatures,
+      excludedFeatures: excludedFeatures,
+      includedRevisions: includedRevisions,
+      paymentTerms: paymentTerms,
+      budgetMinor: budgetMinor,
+      deadline: deadline,
+      additionalRateMinor: additionalRateMinor,
+      notes: notes,
     );
   }
 
   /// Locks the scope agreement baseline.
-  Future<ScopeAgreement?> lockScopeAgreement(int projectId) async {
-    return await client.scopeAgreement.lockScopeAgreement(projectId);
+  Future<ScopeAgreement?> lockScopeAgreement({
+    required int workspaceId,
+    required int projectId,
+  }) async {
+    return await client.scopeAgreement.lockScopeAgreement(
+      projectId,
+      workspaceId,
+    );
   }
 }
 
@@ -183,17 +199,25 @@ class QuotationService {
     return await client.quotation.listQuotations(workspaceId);
   }
 
-  /// Gets a quotation by ID.
-  Future<QuotationRecord?> getQuotation(int quotationId) async {
-    return await client.quotation.getQuotation(quotationId);
+  /// Gets a quotation by ID, verifying workspace ownership.
+  Future<QuotationRecord?> getQuotation({
+    required int quotationId,
+    required int workspaceId,
+  }) async {
+    return await client.quotation.getQuotation(quotationId, workspaceId);
   }
 
-  /// Updates quotation status (approve/reject).
+  /// Updates quotation status (approve/reject), verifying workspace ownership.
   Future<QuotationRecord?> updateQuotationStatus({
     required int quotationId,
     required String status,
+    required int workspaceId,
   }) async {
-    return await client.quotation.updateQuotationStatus(quotationId, status);
+    return await client.quotation.updateQuotationStatus(
+      quotationId,
+      status,
+      workspaceId,
+    );
   }
 
   /// Analyzes a client request against project scope using server-side AI.
@@ -302,14 +326,18 @@ class ClientService {
     return await client.client.listClients(workspaceId);
   }
 
-  /// Retrieves a client by ID.
-  Future<ClientRecord?> getClient(int clientId) async {
-    return await client.client.getClient(clientId);
+  /// Retrieves a client by ID, verifying workspace ownership.
+  Future<ClientRecord?> getClient({
+    required int clientId,
+    required int workspaceId,
+  }) async {
+    return await client.client.getClient(clientId, workspaceId);
   }
 
-  /// Updates a client.
+  /// Updates a client, verifying workspace ownership.
   Future<ClientRecord?> updateClient({
     required int clientId,
+    required int workspaceId,
     String? name,
     String? contactPerson,
     String? email,
@@ -321,24 +349,31 @@ class ClientService {
   }) async {
     return await client.client.updateClient(
       clientId,
-      name,
-      contactPerson,
-      email,
-      phone,
-      industry,
-      website,
-      notes,
-      status,
+      workspaceId,
+      name: name,
+      contactPerson: contactPerson,
+      email: email,
+      phone: phone,
+      industry: industry,
+      website: website,
+      notes: notes,
+      status: status,
     );
   }
 
-  /// Archives a client.
-  Future<ClientRecord?> archiveClient(int clientId) async {
-    return await client.client.archiveClient(clientId);
+  /// Archives a client, verifying workspace ownership.
+  Future<ClientRecord?> archiveClient({
+    required int clientId,
+    required int workspaceId,
+  }) async {
+    return await client.client.archiveClient(clientId, workspaceId);
   }
 
-  /// Restores an archived client.
-  Future<ClientRecord?> restoreClient(int clientId) async {
-    return await client.client.restoreClient(clientId);
+  /// Restores an archived client, verifying workspace ownership.
+  Future<ClientRecord?> restoreClient({
+    required int clientId,
+    required int workspaceId,
+  }) async {
+    return await client.client.restoreClient(clientId, workspaceId);
   }
 }

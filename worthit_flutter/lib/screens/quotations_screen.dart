@@ -44,11 +44,13 @@ class _QuotationsScreenState extends State<QuotationsScreen> {
     });
     try {
       final quotations = await _quotationService.listQuotations(widget.workspaceId);
+      if (!mounted) return;
       setState(() {
         _quotations = quotations;
         _loading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = 'Failed to load quotations: $e';
         _loading = false;
@@ -61,23 +63,13 @@ class _QuotationsScreenState extends State<QuotationsScreen> {
       await _quotationService.updateQuotationStatus(
         quotationId: quotationId,
         status: status,
+        workspaceId: widget.workspaceId,
       );
+      if (!mounted) return;
       _loadQuotations();
     } catch (e) {
+      if (!mounted) return;
       setState(() => _error = 'Failed to update quotation: $e');
-    }
-  }
-
-  WorthItStatusTone _statusTone(String status) {
-    switch (status.toLowerCase()) {
-      case 'approved':
-        return WorthItStatusTone.positive;
-      case 'rejected':
-        return WorthItStatusTone.error;
-      case 'pending':
-        return WorthItStatusTone.warning;
-      default:
-        return WorthItStatusTone.neutral;
     }
   }
 

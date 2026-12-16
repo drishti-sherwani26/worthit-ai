@@ -55,19 +55,26 @@ class QuotationEndpoint extends Endpoint {
     );
   }
 
-  /// Retrieves a quotation by ID.
-  Future<QuotationRecord?> getQuotation(Session session, int quotationId) async {
-    return await QuotationRecord.db.findById(session, quotationId);
+  /// Retrieves a quotation by ID, verifying workspace ownership.
+  Future<QuotationRecord?> getQuotation(
+    Session session,
+    int quotationId,
+    int workspaceId,
+  ) async {
+    final quotation = await QuotationRecord.db.findById(session, quotationId);
+    if (quotation == null || quotation.workspaceId != workspaceId) return null;
+    return quotation;
   }
 
-  /// Updates a quotation status (approve/reject).
+  /// Updates a quotation status (approve/reject), verifying workspace ownership.
   Future<QuotationRecord?> updateQuotationStatus(
     Session session,
     int quotationId,
     String status,
+    int workspaceId,
   ) async {
     final quotation = await QuotationRecord.db.findById(session, quotationId);
-    if (quotation == null) return null;
+    if (quotation == null || quotation.workspaceId != workspaceId) return null;
 
     final updated = quotation.copyWith(
       status: status,
@@ -166,11 +173,6 @@ $clientRequest
     final objectives = agreement.objectives.toLowerCase();
     final request = clientRequest.toLowerCase();
 
-    bool isIncluded = false;
-    bool isAdditional = false;
-    bool isAmbiguous = false;
-    String reasoning = '';
-
     // Check if request mentions excluded features
     final excludedKeywords = excluded
         .split(',')
@@ -189,19 +191,21 @@ $clientRequest
         .where((w) => w.length > 4)
         .any((w) => request.contains(w));
 
+    final String status;
+    final String reasoning;
     if (hasExcludedMatch && !hasIncludedMatch) {
-      isAdditional = true;
+      status = 'additional';
       reasoning = 'Request references excluded features: additional work required.';
     } else if (hasIncludedMatch || hasObjectiveMatch) {
-      isIncluded = true;
+      status = 'included';
       reasoning = 'Request falls within included scope or objectives.';
     } else {
-      isAmbiguous = true;
+      status = 'ambiguous';
       reasoning = 'Request is ambiguous - requires clarification.';
     }
 
     return {
-      'status': isAdditional ? 'additional' : (isIncluded ? 'included' : 'ambiguous'),
+      'status': status,
       'reasoning': reasoning,
       'projectId': agreement.projectId,
       'analysisContext': context,

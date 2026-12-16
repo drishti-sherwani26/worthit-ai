@@ -92,15 +92,30 @@ class WorkspaceState extends ChangeNotifier {
 
   ProjectService? _projectService;
 
-  void configureWorkspace({
+  /// Creates a persistent workspace record and switches to it, clearing stale state.
+  Future<Workspace> configureWorkspace({
     required WorkspaceType type,
     required String name,
-  }) {
+  }) async {
+    // Clear stale frontend state from any previous workspace.
+    _userProjects.clear();
+    _userActivity.clear();
+    _isSampleDataActive = false;
+
     _workspaceType = type;
     _workspaceName = name.trim();
-    _workspaceId = _workspaceName.hashCode & 0x7fffffff; // deterministic positive ID
+
+    final workspace = await WorkspaceService().createWorkspace(
+      name: _workspaceName,
+      type: _workspaceType == WorkspaceType.agency ? 'agency' : 'independent',
+      ownerUserId: 1,
+      defaultCurrency: 'INR',
+    );
+
+    _workspaceId = workspace.id!;
     _projectService = ProjectService();
     notifyListeners();
+    return workspace;
   }
 
   /// Loads real projects from the Serverpod backend for the given workspace.

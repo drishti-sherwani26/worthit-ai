@@ -52,8 +52,16 @@ class ClientService {
     return await client.client.listClients(workspaceId);
   }
 
+  Future<ClientRecord?> getClient({
+    required int clientId,
+    required int workspaceId,
+  }) async {
+    return await client.client.getClient(clientId, workspaceId);
+  }
+
   Future<ClientRecord?> updateClient({
     required int clientId,
+    required int workspaceId,
     String? name,
     String? contactPerson,
     String? email,
@@ -65,22 +73,29 @@ class ClientService {
   }) async {
     return await client.client.updateClient(
       clientId,
-      name,
-      contactPerson,
-      email,
-      phone,
-      industry,
-      website,
-      notes,
-      status,
+      workspaceId,
+      name: name,
+      contactPerson: contactPerson,
+      email: email,
+      phone: phone,
+      industry: industry,
+      website: website,
+      notes: notes,
+      status: status,
     );
   }
 
-  Future<ClientRecord?> archiveClient(int clientId) async {
-    return await client.client.archiveClient(clientId);
+  Future<ClientRecord?> archiveClient({
+    required int clientId,
+    required int workspaceId,
+  }) async {
+    return await client.client.archiveClient(clientId, workspaceId);
   }
 
-  Future<ClientRecord?> restoreClient(int clientId) async {
-    return await client.client.restoreClient(clientId);
+  Future<ClientRecord?> restoreClient({
+    required int clientId,
+    required int workspaceId,
+  }) async {
+    return await client.client.restoreClient(clientId, workspaceId);
   }
 }

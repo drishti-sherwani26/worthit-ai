@@ -599,6 +599,11 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<int>(),
               nullable: false,
             ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
           },
           call:
               (
@@ -608,6 +613,7 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['client'] as _ijt49yaz.ClientEndpoint).getClient(
                     session,
                     params['clientId'],
+                    params['workspaceId'],
                   ),
         ),
         'updateClient': _is.MethodConnector(
@@ -615,6 +621,11 @@ class Endpoints extends _is.EndpointDispatch {
           params: {
             'clientId': _is.ParameterDescription(
               name: 'clientId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
               type: _is.getType<int>(),
               nullable: false,
             ),
@@ -667,14 +678,15 @@ class Endpoints extends _is.EndpointDispatch {
                   .updateClient(
                     session,
                     params['clientId'],
-                    params['name'],
-                    params['contactPerson'],
-                    params['email'],
-                    params['phone'],
-                    params['industry'],
-                    params['website'],
-                    params['notes'],
-                    params['status'],
+                    params['workspaceId'],
+                    name: params['name'],
+                    contactPerson: params['contactPerson'],
+                    email: params['email'],
+                    phone: params['phone'],
+                    industry: params['industry'],
+                    website: params['website'],
+                    notes: params['notes'],
+                    status: params['status'],
                   ),
         ),
         'archiveClient': _is.MethodConnector(
@@ -682,6 +694,11 @@ class Endpoints extends _is.EndpointDispatch {
           params: {
             'clientId': _is.ParameterDescription(
               name: 'clientId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
               type: _is.getType<int>(),
               nullable: false,
             ),
@@ -694,6 +711,7 @@ class Endpoints extends _is.EndpointDispatch {
                   .archiveClient(
                     session,
                     params['clientId'],
+                    params['workspaceId'],
                   ),
         ),
         'restoreClient': _is.MethodConnector(
@@ -701,6 +719,11 @@ class Endpoints extends _is.EndpointDispatch {
           params: {
             'clientId': _is.ParameterDescription(
               name: 'clientId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
               type: _is.getType<int>(),
               nullable: false,
             ),
@@ -713,6 +736,7 @@ class Endpoints extends _is.EndpointDispatch {
                   .restoreClient(
                     session,
                     params['clientId'],
+                    params['workspaceId'],
                   ),
         ),
       },
@@ -1097,6 +1121,11 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<int>(),
               nullable: false,
             ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
           },
           call:
               (
@@ -1106,6 +1135,7 @@ class Endpoints extends _is.EndpointDispatch {
                   .getQuotation(
                     session,
                     params['quotationId'],
+                    params['workspaceId'],
                   ),
         ),
         'updateQuotationStatus': _is.MethodConnector(
@@ -1121,6 +1151,11 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<String>(),
               nullable: false,
             ),
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
           },
           call:
               (
@@ -1131,6 +1166,7 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['quotationId'],
                     params['status'],
+                    params['workspaceId'],
                   ),
         ),
         'updateQuotationValue': _is.MethodConnector(

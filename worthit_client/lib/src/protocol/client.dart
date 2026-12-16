@@ -460,17 +460,23 @@ class EndpointClient extends _isc.EndpointRef {
     },
   );
 
-  /// Retrieves a client by ID.
-  _ida.Future<_il7ajkw1.ClientRecord?> getClient(int clientId) =>
-      caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
-        'client',
-        'getClient',
-        {'clientId': clientId},
-      );
+  /// Retrieves a client by ID, verifying workspace ownership.
+  _ida.Future<_il7ajkw1.ClientRecord?> getClient(
+    int clientId,
+    int workspaceId,
+  ) => caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
+    'client',
+    'getClient',
+    {
+      'clientId': clientId,
+      'workspaceId': workspaceId,
+    },
+  );
 
-  /// Updates a client.
+  /// Updates a client, verifying workspace ownership.
   _ida.Future<_il7ajkw1.ClientRecord?> updateClient(
     int clientId,
+    int workspaceId, {
     String? name,
     String? contactPerson,
     String? email,
@@ -479,11 +485,12 @@ class EndpointClient extends _isc.EndpointRef {
     String? website,
     String? notes,
     String? status,
-  ) => caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
+  }) => caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
     'client',
     'updateClient',
     {
       'clientId': clientId,
+      'workspaceId': workspaceId,
       'name': name,
       'contactPerson': contactPerson,
       'email': email,
@@ -495,21 +502,31 @@ class EndpointClient extends _isc.EndpointRef {
     },
   );
 
-  /// Archives a client (sets status to Archived).
-  _ida.Future<_il7ajkw1.ClientRecord?> archiveClient(int clientId) =>
-      caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
-        'client',
-        'archiveClient',
-        {'clientId': clientId},
-      );
+  /// Archives a client (sets status to Archived), verifying workspace ownership.
+  _ida.Future<_il7ajkw1.ClientRecord?> archiveClient(
+    int clientId,
+    int workspaceId,
+  ) => caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
+    'client',
+    'archiveClient',
+    {
+      'clientId': clientId,
+      'workspaceId': workspaceId,
+    },
+  );
 
-  /// Restores an archived client (sets status to Active).
-  _ida.Future<_il7ajkw1.ClientRecord?> restoreClient(int clientId) =>
-      caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
-        'client',
-        'restoreClient',
-        {'clientId': clientId},
-      );
+  /// Restores an archived client (sets status to Active), verifying workspace ownership.
+  _ida.Future<_il7ajkw1.ClientRecord?> restoreClient(
+    int clientId,
+    int workspaceId,
+  ) => caller.callServerEndpoint<_il7ajkw1.ClientRecord?>(
+    'client',
+    'restoreClient',
+    {
+      'clientId': clientId,
+      'workspaceId': workspaceId,
+    },
+  );
 }
 
 /// Project endpoint for managing projects.
@@ -678,24 +695,31 @@ class EndpointQuotation extends _isc.EndpointRef {
     },
   );
 
-  /// Retrieves a quotation by ID.
-  _ida.Future<_i0ij1jak.QuotationRecord?> getQuotation(int quotationId) =>
-      caller.callServerEndpoint<_i0ij1jak.QuotationRecord?>(
-        'quotation',
-        'getQuotation',
-        {'quotationId': quotationId},
-      );
+  /// Retrieves a quotation by ID, verifying workspace ownership.
+  _ida.Future<_i0ij1jak.QuotationRecord?> getQuotation(
+    int quotationId,
+    int workspaceId,
+  ) => caller.callServerEndpoint<_i0ij1jak.QuotationRecord?>(
+    'quotation',
+    'getQuotation',
+    {
+      'quotationId': quotationId,
+      'workspaceId': workspaceId,
+    },
+  );
 
-  /// Updates a quotation status (approve/reject).
+  /// Updates a quotation status (approve/reject), verifying workspace ownership.
   _ida.Future<_i0ij1jak.QuotationRecord?> updateQuotationStatus(
     int quotationId,
     String status,
+    int workspaceId,
   ) => caller.callServerEndpoint<_i0ij1jak.QuotationRecord?>(
     'quotation',
     'updateQuotationStatus',
     {
       'quotationId': quotationId,
       'status': status,
+      'workspaceId': workspaceId,
     },
   );
 

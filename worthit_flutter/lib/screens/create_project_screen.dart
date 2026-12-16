@@ -1,6 +1,5 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:worthit_client/worthit_client.dart';
 import '../services/project_quotation_service.dart';
 import '../state/workspace_state.dart';
 import '../theme/worthit_theme.dart';
@@ -113,6 +112,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
 
       // Create scope agreement
       await _agreementService.createScopeAgreement(
+        workspaceId: widget.workspaceId,
         projectId: project.id!,
         objectives: _objectivesController.text.trim(),
         deliverables: _deliverablesController.text.trim(),
@@ -176,9 +176,9 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                   : IndexedStack(
                       index: _step,
                       children: [
-                        _Step1Details(),
-                        _Step2Budget(),
-                        _Step3Scope(),
+                        _step1Details(),
+                        _step2Budget(),
+                        _step3Scope(),
                       ],
                     ),
             ),
@@ -211,7 +211,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     );
   }
 
-  Widget _Step1Details() {
+  Widget _step1Details() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -244,7 +244,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     );
   }
 
-  Widget _Step2Budget() {
+  Widget _step2Budget() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -280,7 +280,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     );
   }
 
-  Widget _Step3Scope() {
+  Widget _step3Scope() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

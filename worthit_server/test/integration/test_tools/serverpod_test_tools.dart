@@ -901,6 +901,7 @@ class _ClientEndpoint {
   _ida.Future<_iq23xm1m.ClientRecord?> getClient(
     _ist.TestSessionBuilder sessionBuilder,
     int clientId,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -913,7 +914,10 @@ class _ClientEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'client',
           methodName: 'getClient',
-          parameters: _ist.testObjectToJson({'clientId': clientId}),
+          parameters: _ist.testObjectToJson({
+            'clientId': clientId,
+            'workspaceId': workspaceId,
+          }),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -932,6 +936,7 @@ class _ClientEndpoint {
   _ida.Future<_iq23xm1m.ClientRecord?> updateClient(
     _ist.TestSessionBuilder sessionBuilder,
     int clientId,
+    int workspaceId, {
     String? name,
     String? contactPerson,
     String? email,
@@ -940,7 +945,7 @@ class _ClientEndpoint {
     String? website,
     String? notes,
     String? status,
-  ) async {
+  }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
@@ -954,6 +959,7 @@ class _ClientEndpoint {
           methodName: 'updateClient',
           parameters: _ist.testObjectToJson({
             'clientId': clientId,
+            'workspaceId': workspaceId,
             'name': name,
             'contactPerson': contactPerson,
             'email': email,
@@ -981,6 +987,7 @@ class _ClientEndpoint {
   _ida.Future<_iq23xm1m.ClientRecord?> archiveClient(
     _ist.TestSessionBuilder sessionBuilder,
     int clientId,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -993,7 +1000,10 @@ class _ClientEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'client',
           methodName: 'archiveClient',
-          parameters: _ist.testObjectToJson({'clientId': clientId}),
+          parameters: _ist.testObjectToJson({
+            'clientId': clientId,
+            'workspaceId': workspaceId,
+          }),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -1012,6 +1022,7 @@ class _ClientEndpoint {
   _ida.Future<_iq23xm1m.ClientRecord?> restoreClient(
     _ist.TestSessionBuilder sessionBuilder,
     int clientId,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1024,7 +1035,10 @@ class _ClientEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'client',
           methodName: 'restoreClient',
-          parameters: _ist.testObjectToJson({'clientId': clientId}),
+          parameters: _ist.testObjectToJson({
+            'clientId': clientId,
+            'workspaceId': workspaceId,
+          }),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -1393,6 +1407,7 @@ class _QuotationEndpoint {
   _ida.Future<_ivbueb1z.QuotationRecord?> getQuotation(
     _ist.TestSessionBuilder sessionBuilder,
     int quotationId,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1405,7 +1420,10 @@ class _QuotationEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'quotation',
           methodName: 'getQuotation',
-          parameters: _ist.testObjectToJson({'quotationId': quotationId}),
+          parameters: _ist.testObjectToJson({
+            'quotationId': quotationId,
+            'workspaceId': workspaceId,
+          }),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -1425,6 +1443,7 @@ class _QuotationEndpoint {
     _ist.TestSessionBuilder sessionBuilder,
     int quotationId,
     String status,
+    int workspaceId,
   ) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1440,6 +1459,7 @@ class _QuotationEndpoint {
           parameters: _ist.testObjectToJson({
             'quotationId': quotationId,
             'status': status,
+            'workspaceId': workspaceId,
           }),
           serializationManager: _serializationManager,
         );

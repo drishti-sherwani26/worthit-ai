@@ -32,8 +32,8 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   final ProjectService _projectService = ProjectService();
   List<ProjectRecord> _projects = [];
   bool _loading = true;
-  String _searchQuery = '';
-  String _statusFilter = 'All';
+  final String _searchQuery = '';
+  final String _statusFilter = 'All';
   String? _error;
 
   @override
@@ -49,11 +49,13 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     });
     try {
       final projects = await _projectService.listProjects(widget.workspaceId);
+      if (!mounted) return;
       setState(() {
         _projects = projects;
         _loading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = 'Failed to load projects: $e';
         _loading = false;
@@ -75,17 +77,16 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   Future<void> _archiveProject(int projectId) async {
     try {
       await _projectService.archiveProject(projectId);
+      if (!mounted) return;
       _loadProjects();
     } catch (e) {
+      if (!mounted) return;
       setState(() => _error = 'Failed to archive project: $e');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final isCompact = MediaQuery.sizeOf(context).width < 640;
-
     return Scaffold(
       backgroundColor: WorthItColors.background,
       body: Column(
@@ -113,7 +114,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                         : _ProjectTable(
                             projects: _filteredProjects,
                             onArchive: _archiveProject,
-                            onEdit: (p) {},
+                            onEdit: (_) {},
                             onView: widget.onViewProject,
                           ),
           ),

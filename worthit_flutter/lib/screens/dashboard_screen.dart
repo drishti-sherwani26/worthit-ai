@@ -104,7 +104,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             _scaffoldKey.currentState?.openDrawer(),
                         onNewProject: () =>
                             showNewProjectDialog(context, widget.workspace),
-                        onOpenProjects: widget.onOpenProjects ?? (_) {},
                       ),
                     Expanded(
                       child: SingleChildScrollView(
@@ -169,14 +168,12 @@ class _MobileTopBar extends StatelessWidget {
     required this.sectionTitle,
     required this.onOpenMenu,
     required this.onNewProject,
-    required this.onOpenProjects,
   });
 
   final String workspaceName;
   final String sectionTitle;
   final VoidCallback onOpenMenu;
   final VoidCallback onNewProject;
-  final void Function(int workspaceId)? onOpenProjects;
 
   @override
   Widget build(BuildContext context) {
@@ -1316,10 +1313,14 @@ class _SettingsViewState extends State<_SettingsView> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     final trimmed = _nameController.text.trim();
     if (trimmed.isEmpty) return;
-    widget.workspace.configureWorkspace(type: _selectedType, name: trimmed);
+    await widget.workspace.configureWorkspace(
+      type: _selectedType,
+      name: trimmed,
+    );
+    if (!mounted) return;
     setState(() => _savedMessage = 'Workspace settings updated.');
   }
 

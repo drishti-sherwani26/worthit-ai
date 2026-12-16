@@ -49,15 +49,22 @@ class ClientEndpoint extends Endpoint {
     );
   }
 
-  /// Retrieves a client by ID.
-  Future<ClientRecord?> getClient(Session session, int clientId) async {
-    return await ClientRecord.db.findById(session, clientId);
+  /// Retrieves a client by ID, verifying workspace ownership.
+  Future<ClientRecord?> getClient(
+    Session session,
+    int clientId,
+    int workspaceId,
+  ) async {
+    final client = await ClientRecord.db.findById(session, clientId);
+    if (client == null || client.workspaceId != workspaceId) return null;
+    return client;
   }
 
-  /// Updates a client.
+  /// Updates a client, verifying workspace ownership.
   Future<ClientRecord?> updateClient(
     Session session,
     int clientId,
+    int workspaceId, {
     String? name,
     String? contactPerson,
     String? email,
@@ -66,9 +73,9 @@ class ClientEndpoint extends Endpoint {
     String? website,
     String? notes,
     String? status,
-  ) async {
+  }) async {
     final client = await ClientRecord.db.findById(session, clientId);
-    if (client == null) return null;
+    if (client == null || client.workspaceId != workspaceId) return null;
     
     final updated = client.copyWith(
       name: name,
@@ -85,10 +92,14 @@ class ClientEndpoint extends Endpoint {
     return await ClientRecord.db.updateRow(session, updated);
   }
 
-  /// Archives a client (sets status to Archived).
-  Future<ClientRecord?> archiveClient(Session session, int clientId) async {
+  /// Archives a client (sets status to Archived), verifying workspace ownership.
+  Future<ClientRecord?> archiveClient(
+    Session session,
+    int clientId,
+    int workspaceId,
+  ) async {
     final client = await ClientRecord.db.findById(session, clientId);
-    if (client == null) return null;
+    if (client == null || client.workspaceId != workspaceId) return null;
     
     final updated = client.copyWith(
       status: 'Archived',
@@ -98,10 +109,14 @@ class ClientEndpoint extends Endpoint {
     return await ClientRecord.db.updateRow(session, updated);
   }
 
-  /// Restores an archived client (sets status to Active).
-  Future<ClientRecord?> restoreClient(Session session, int clientId) async {
+  /// Restores an archived client (sets status to Active), verifying workspace ownership.
+  Future<ClientRecord?> restoreClient(
+    Session session,
+    int clientId,
+    int workspaceId,
+  ) async {
     final client = await ClientRecord.db.findById(session, clientId);
-    if (client == null) return null;
+    if (client == null || client.workspaceId != workspaceId) return null;
     
     final updated = client.copyWith(
       status: 'Active',

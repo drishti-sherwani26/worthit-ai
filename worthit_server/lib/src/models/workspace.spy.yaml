@@ -1,0 +1,9 @@
+class: Workspace
+table: workspace
+fields:
+  name: String
+  type: String
+  ownerUserId: int
+  defaultCurrency: String
+  createdAt: DateTime
+  updatedAt: DateTime

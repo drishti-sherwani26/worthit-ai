@@ -1,0 +1,21 @@
+class: QuotationRecord
+table: quotations
+fields:
+  projectId: int
+  clientId: int
+  workspaceId: int
+  title: String
+  description: String?
+  originalContractValueMinor: int
+  additionalWorkValueMinor: int
+  totalValueMinor: int
+  status: String
+  currency: String
+  aiAnalysisResult: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  quotation_project_idx:
+    fields: projectId
+  quotation_workspace_idx:
+    fields: workspaceId

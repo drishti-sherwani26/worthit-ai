@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - worthit_client
+  - worthit_server
+  - worthit_flutter
+

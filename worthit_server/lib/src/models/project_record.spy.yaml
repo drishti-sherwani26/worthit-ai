@@ -1,0 +1,22 @@
+class: ProjectRecord
+table: projects
+fields:
+  workspaceId: int
+  clientId: int
+  name: String
+  description: String?
+  contractValueMinor: int
+  estimatedCostMinor: int
+  hourlyRateMinor: int
+  estimatedHours: double
+  startDate: DateTime
+  deadline: DateTime
+  status: String
+  currency: String
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  project_workspace_idx:
+    fields: workspaceId
+  project_client_idx:
+    fields: clientId

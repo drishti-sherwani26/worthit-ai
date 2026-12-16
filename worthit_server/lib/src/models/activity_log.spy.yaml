@@ -1,0 +1,11 @@
+class: ActivityLog
+table: activity_logs
+fields:
+  workspaceId: int
+  actorUserId: int
+  eventType: String
+  entityReference: String?
+  createdAt: DateTime
+indexes:
+  activity_log_workspace_idx:
+    fields: workspaceId

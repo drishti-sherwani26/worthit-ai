@@ -1,0 +1,54 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+activityLog:
+  - logActivity:
+  - getActivityLogs:
+  - getRecentActivity:
+client:
+  - createClient:
+  - listClients:
+  - getClient:
+  - updateClient:
+  - archiveClient:
+  - restoreClient:
+project:
+  - createProject:
+  - listProjects:
+  - getProject:
+  - updateProject:
+  - archiveProject:
+  - restoreProject:
+quotation:
+  - createQuotation:
+  - listQuotations:
+  - getQuotation:
+  - updateQuotationStatus:
+  - updateQuotationValue:
+scopeAnalysis:
+  - analyzeRequestAgainstScope:
+  - createQuotationFromAnalysis:
+scopeAgreement:
+  - createScopeAgreement:
+  - getScopeAgreement:
+  - updateScopeAgreement:
+  - lockScopeAgreement:
+workspace:
+  - createWorkspace:
+  - getWorkspace:
+  - listWorkspaces:
+  - updateWorkspace:
+greeting:
+  - hello:

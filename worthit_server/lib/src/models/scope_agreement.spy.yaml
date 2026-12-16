@@ -1,0 +1,23 @@
+class: ScopeAgreement
+table: scope_agreements
+fields:
+  workspaceId: int
+  projectId: int
+  objectives: String
+  deliverables: String
+  includedFeatures: String
+  excludedFeatures: String
+  includedRevisions: int
+  paymentTerms: String
+  budgetMinor: int
+  deadline: DateTime
+  additionalRateMinor: int
+  notes: String?
+  isLocked: bool
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  scope_agreement_project_idx:
+    fields: projectId
+  scope_agreement_workspace_idx:
+    fields: workspaceId

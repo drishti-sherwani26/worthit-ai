@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: worthit
+      POSTGRES_PASSWORD: "n72hLcdAGgjRZhDSD0ygWNg58Z9BRw2j"
+    volumes:
+      - worthit_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: worthit_test
+      POSTGRES_PASSWORD: "raqSOIegvJZYxNH9cPAtNJEQJyi9m8RJ"
+    volumes:
+      - worthit_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  worthit_data:
+  worthit_test_data:
